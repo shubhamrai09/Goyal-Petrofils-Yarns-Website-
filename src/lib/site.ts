@@ -165,29 +165,31 @@ export const nav = [
     ],
   },
   { label: "Careers", href: "/pages/careers" },
+  { label: "Login", href: "/pages/login" },
+] as const;
+
+/**
+ * Staff login portals, shown as choices on /pages/login. Each one opens in a new tab.
+ * To add a portal, add an entry here — the page picks it up automatically.
+ */
+export const loginPortals = [
   {
-    label: "Login",
-    // Each portal opens directly in a new tab.
-    children: [
-      {
-        label: "Task manager",
-        href: "https://geetex-yarn-112011648407.asia-south1.run.app/",
-        description: "Log in to the team task manager",
-        external: true,
-      },
-      {
-        label: "Google Form",
-        href: "https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec",
-        description: "Open the Google Form",
-        external: true,
-      },
-      {
-        label: "Learning management system",
-        href: "https://script.google.com/macros/s/AKfycbyeZsuxwNGFhFYOjYRqAtlKm5MbYFZcKRFOI6sHeoHYLuejOfU1UB-6r2pGfnpHi3PgqA/exec#%23a-employees",
-        description: "Log in to training and learning modules",
-        external: true,
-      },
-    ],
+    label: "Task manager",
+    href: "https://geetex-yarn-112011648407.asia-south1.run.app/",
+    description: "Log in to the team task manager.",
+    icon: "tasks",
+  },
+  {
+    label: "Google Form",
+    href: "https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec",
+    description: "Open the staff Google Form.",
+    icon: "form",
+  },
+  {
+    label: "Learning management system",
+    href: "https://script.google.com/macros/s/AKfycbyeZsuxwNGFhFYOjYRqAtlKm5MbYFZcKRFOI6sHeoHYLuejOfU1UB-6r2pGfnpHi3PgqA/exec#%23a-employees",
+    description: "Log in to training and learning modules.",
+    icon: "learning",
   },
 ] as const;
 
