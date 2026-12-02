@@ -165,6 +165,30 @@ export const nav = [
     ],
   },
   { label: "Careers", href: "/pages/careers" },
+  {
+    label: "Login",
+    // Each portal opens its Google Form directly in a new tab. Replace the hrefs with the real form links.
+    children: [
+      {
+        label: "Task manager",
+        href: "https://forms.gle/REPLACE_WITH_TASK_MANAGER_FORM",
+        description: "Log in to the team task manager",
+        external: true,
+      },
+      {
+        label: "Google Form",
+        href: "https://forms.gle/REPLACE_WITH_GOOGLE_FORM",
+        description: "Open the Google Form",
+        external: true,
+      },
+      {
+        label: "Learning management system",
+        href: "https://forms.gle/REPLACE_WITH_LMS_FORM",
+        description: "Log in to training and learning modules",
+        external: true,
+      },
+    ],
+  },
 ] as const;
 
 /**

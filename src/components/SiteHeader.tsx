@@ -17,6 +17,11 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
+/** Extra props for menu links that leave the site (e.g. Google Form login portals). */
+function externalProps(link: object) {
+  return "external" in link && link.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -157,6 +162,7 @@ export function SiteHeader() {
                         <li key={c.href}>
                           <Link
                             href={c.href}
+                            {...externalProps(c)}
                             aria-current={isActive(pathname, c.href) ? "page" : undefined}
                             className="flex min-h-11 items-center text-lg text-ink aria-[current=page]:text-brand"
                           >
@@ -262,6 +268,7 @@ function DesktopItem({
             <li key={c.href}>
               <Link
                 href={c.href}
+                {...externalProps(c)}
                 aria-current={isActive(pathname, c.href) ? "page" : undefined}
                 className="block rounded-xs px-3 py-3 transition-colors hover:bg-sand aria-[current=page]:bg-brand-tint"
               >
