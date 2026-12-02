@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Staff Login | GeeTex</title>
+  <meta name="description" content="Staff login portal for Goyal Petrofils Yarns Pvt. Ltd.">
+  <link rel="icon" href="/brand/geetex-logo.png">
+  <style>
+    :root {
+      --bg-1: #061a33;
+      --bg-2: #0b2f5c;
+      --brand: #0060b0;
+      --brand-strong: #004a8a;
+      --leaf: #00a048;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --line: #e2e8f0;
+      --tint: #e8f1fa;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(60rem 40rem at 10% -10%, rgba(0, 96, 176, 0.55), transparent 60%),
+        radial-gradient(50rem 35rem at 110% 110%, rgba(0, 160, 72, 0.35), transparent 60%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    }
+    .portal {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 40px 32px;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: center;
+    }
+    .brand img { height: 56px; width: auto; }
+    .brand-name { line-height: 1.2; }
+    .brand-name strong { display: block; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .brand-name span { font-size: 0.78rem; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 {
+      margin: 32px 0 8px;
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .lead { margin: 0 auto; max-width: 34rem; text-align: center; color: var(--ink-2); font-size: 1.02rem; line-height: 1.55; }
+    .options {
+      list-style: none;
+      margin: 32px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 24px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .option:hover, .option:focus-visible {
+      border-color: var(--brand);
+      box-shadow: 0 18px 36px -20px rgba(0, 74, 138, 0.55);
+      transform: translateY(-3px);
+      outline: none;
+    }
+    .option:focus-visible { box-shadow: 0 0 0 3px rgba(0, 96, 176, 0.35); }
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--tint);
+      color: var(--brand);
+    }
+    .icon svg { width: 26px; height: 26px; }
+    .option h2 { margin: 18px 0 6px; font-size: 1.2rem; }
+    .option p { margin: 0; color: var(--ink-2); line-height: 1.5; font-size: 0.95rem; }
+    .go {
+      margin-top: auto;
+      padding-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+    .option:hover .go { color: var(--brand-strong); }
+    .back {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .back:hover { color: #fff; text-decoration: underline; }
+    @media (max-width: 760px) {
+      .portal { padding: 32px 20px; }
+      .options { grid-template-columns: 1fr; }
+      .option { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .option { transition: none; }
+      .option:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <div class="brand">
+      <img src="/brand/geetex-logo.png" alt="GeeTex logo" width="48" height="56">
+      <div class="brand-name">
+        <strong>Goyal Petrofils Yarns</strong>
+        <span>Staff login portal</span>
+      </div>
+    </div>
+
+    <h1>Where would you like to log in?</h1>
+    <p class="lead">Choose a category below. You will sign in with your usual details on the next page.</p>
+
+    <ul class="options">
+      <li>
+        <a class="option" href="https://geetex-yarn-112011648407.asia-south1.run.app/">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+          </span>
+          <h2>Task manager</h2>
+          <p>Log in to the team task manager.</p>
+          <span class="go">Log in <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="option" href="https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+          </span>
+          <h2>Google Form</h2>
+          <p>Open the staff Google Form.</p>
+          <span class="go">Log in <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="option" href="https://script.google.com/macros/s/AKfycbyeZsuxwNGFhFYOjYRqAtlKm5MbYFZcKRFOI6sHeoHYLuejOfU1UB-6r2pGfnpHi3PgqA/exec#%23a-employees">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg>
+          </span>
+          <h2>Learning management system</h2>
+          <p>Log in to training and learning modules.</p>
+          <span class="go">Log in <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <a class="back" href="/">&larr; Back to geetexyarn.com</a>
+</body>
+</html>
