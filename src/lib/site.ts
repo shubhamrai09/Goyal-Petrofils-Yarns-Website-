@@ -167,23 +167,23 @@ export const nav = [
   { label: "Careers", href: "/pages/careers" },
   {
     label: "Login",
-    // Each portal opens its Google Form directly in a new tab. Replace the hrefs with the real form links.
+    // Each portal opens directly in a new tab.
     children: [
       {
         label: "Task manager",
-        href: "https://forms.gle/REPLACE_WITH_TASK_MANAGER_FORM",
+        href: "https://geetex-yarn-112011648407.asia-south1.run.app/",
         description: "Log in to the team task manager",
         external: true,
       },
       {
         label: "Google Form",
-        href: "https://forms.gle/REPLACE_WITH_GOOGLE_FORM",
+        href: "https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec",
         description: "Open the Google Form",
         external: true,
       },
       {
         label: "Learning management system",
-        href: "https://forms.gle/REPLACE_WITH_LMS_FORM",
+        href: "https://script.google.com/macros/s/AKfycbyeZsuxwNGFhFYOjYRqAtlKm5MbYFZcKRFOI6sHeoHYLuejOfU1UB-6r2pGfnpHi3PgqA/exec#%23a-employees",
         description: "Log in to training and learning modules",
         external: true,
       },
