@@ -29,13 +29,11 @@ const nextConfig: NextConfig = {
       { source: "/account/:path*", destination: "/", permanent: false },
       { source: "/customer_authentication/:path*", destination: "/", permanent: false },
       { source: "/search", destination: "/pages/product-range", permanent: false },
-      // The staff login chooser briefly lived inside the site; it is now the standalone portal below.
-      { source: "/pages/login", destination: "/login", permanent: false },
+      // Old staff login addresses now go straight to the Google Form login page.
+      { source: "/login", destination: "https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec", permanent: false },
+      { source: "/pages/login", destination: "https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec", permanent: false },
+      { source: "/staff-login.html", destination: "https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec", permanent: false },
     ];
-  },
-  // Standalone staff login portal: a plain HTML page with its own design, outside the site layout.
-  async rewrites() {
-    return [{ source: "/login", destination: "/staff-login.html" }];
   },
 };
 

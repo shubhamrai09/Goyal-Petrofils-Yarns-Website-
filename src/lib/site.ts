@@ -165,8 +165,8 @@ export const nav = [
     ],
   },
   { label: "Careers", href: "/pages/careers" },
-  // Opens the standalone staff login portal (public/staff-login.html, served at /login) in a new tab.
-  { label: "Login", href: "/login", newTab: true },
+  // Login opens the Google Form login page directly in a new tab.
+  { label: "Login", href: "https://script.google.com/macros/s/AKfycbxPgOsunNtf3PplW83VnyhwMuxUCt820ZyXQum7c0ZwavNTHiWTTzLF8H0PWRNZr7EB/exec", newTab: true },
 ] as const;
 
 /**
