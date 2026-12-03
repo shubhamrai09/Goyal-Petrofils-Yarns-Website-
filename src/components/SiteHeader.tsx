@@ -17,7 +17,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
 }
 
-/** Nav links marked `newTab` (the staff login portal) open outside the site in a new tab. */
+/** Nav links marked `newTab` (staff login, marketplace stores) open outside the site in a new tab. */
 function newTabProps(item: object) {
   return "newTab" in item && item.newTab ? ({ target: "_blank", rel: "noopener", prefetch: false } as const) : {};
 }
@@ -162,6 +162,7 @@ export function SiteHeader() {
                         <li key={c.href}>
                           <Link
                             href={c.href}
+                            {...newTabProps(c)}
                             aria-current={isActive(pathname, c.href) ? "page" : undefined}
                             className="flex min-h-11 items-center text-lg text-ink aria-[current=page]:text-brand"
                           >
@@ -269,6 +270,7 @@ function DesktopItem({
             <li key={c.href}>
               <Link
                 href={c.href}
+                {...newTabProps(c)}
                 aria-current={isActive(pathname, c.href) ? "page" : undefined}
                 className="block rounded-xs px-3 py-3 transition-colors hover:bg-sand aria-[current=page]:bg-brand-tint"
               >
