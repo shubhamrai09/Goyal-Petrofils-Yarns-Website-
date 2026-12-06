@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type Dispatch, type PointerEvent, type SetStateAction } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ScrollProgress } from "./motion";
@@ -98,7 +98,7 @@ export function SiteHeader() {
       }`}
     >
       <ScrollProgress />
-      <div className="container-page flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+      <div className="container-page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Goyal Petrofils Yarns Pvt. Ltd., home">
           <Image src="/brand/geetex-logo.png" alt="" width={449} height={525} className="h-11 w-auto md:h-12" preload />
           <span className="hidden flex-col leading-tight sm:flex">
@@ -107,8 +107,8 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav ref={navRef} aria-label="Main" className="hidden xl:block">
+          <ul className="flex flex-nowrap items-center">
             {nav.map((item) => (
               <DesktopItem
                 key={item.label}
@@ -123,13 +123,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemePicker />
-          <Link href="/pages/contact#enquiry" className={buttonClass("primary", "hidden md:inline-flex")}>
+          <Link href="/pages/contact#enquiry" className={buttonClass("primary", "hidden whitespace-nowrap md:inline-flex")}>
             Request a quote
           </Link>
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-xs text-ink hover:bg-sand lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xs text-ink hover:bg-sand xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -149,7 +149,7 @@ export function SiteHeader() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-paper md:top-[4.5rem] lg:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-paper md:top-[4.5rem] xl:hidden"
         >
           <nav aria-label="Mobile" className="container-page py-6">
             <ul className="divide-y divide-line border-y border-line">
@@ -215,11 +215,16 @@ function DesktopItem({
   item: NavItem;
   pathname: string;
   openMenu: string | null;
-  setOpenMenu: (v: string | null) => void;
+  setOpenMenu: Dispatch<SetStateAction<string | null>>;
 }) {
   const panelId = useId();
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHover = useRef(false);
+  useEffect(() => () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
   const linkCls =
-    "inline-flex min-h-11 items-center gap-1 rounded-xs px-3 text-[0.95rem] text-ink-2 transition-colors hover:text-ink";
+    "inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-xs px-2.5 text-[0.95rem] text-ink-2 transition-colors hover:text-ink";
 
   if (!("children" in item)) {
     const active = isActive(pathname, item.href);
@@ -239,13 +244,37 @@ function DesktopItem({
 
   const expanded = openMenu === item.label;
   const active = item.children.some((c) => isActive(pathname, c.href));
+
+  // Mouse users: open on hover, close shortly after the pointer leaves (the delay lets the
+  // pointer cross the gap between button and panel). Touch and keyboard keep using click.
+  const onPointerEnter = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (!expanded) openedByHover.current = true;
+    setOpenMenu(item.label);
+  };
+  const onPointerLeave = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    closeTimer.current = setTimeout(() => {
+      openedByHover.current = false;
+      setOpenMenu((cur) => (cur === item.label ? null : cur));
+    }, 150);
+  };
+
   return (
-    <li className="relative">
+    <li className="relative" onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
       <button
         type="button"
         aria-expanded={expanded}
         aria-controls={panelId}
-        onClick={() => setOpenMenu(expanded ? null : item.label)}
+        onClick={() => {
+          // A click right after hover-open should keep the menu open, not toggle it shut.
+          if (openedByHover.current) {
+            openedByHover.current = false;
+            return;
+          }
+          setOpenMenu(expanded ? null : item.label);
+        }}
         className={`${linkCls} ${active ? "text-ink" : ""}`}
       >
         {item.label}
