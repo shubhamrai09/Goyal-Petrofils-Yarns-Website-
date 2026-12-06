@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { ButtonLink, JsonLd, StatStrip } from "@/components/ui";
 import { CtaBand } from "@/components/blocks";
+import { SegmentsShowcase } from "@/components/SegmentsShowcase";
 import {
   BlogsSection,
   BooksSection,
@@ -33,15 +32,6 @@ export const metadata = pageMeta({
   image: photos.hero.src,
 });
 
-/** Each segment links to an existing page; no new routes. */
-const segments = [
-  { name: "Hosiery Yarns", photo: photos.hosiery, href: "/products/acrylic-nylon-worsted-blended-dyed-yarn" },
-  { name: "Knitting Yarns", photo: photos.yarnConesShelf, href: "/pages/product-range#dyed-blended" },
-  { name: "Hand Knitting Yarns", photo: photos.handKnitting, href: "/products/hand-knitting-yarn" },
-  { name: "Handicraft Yarns", photo: photos.crochetSquares, href: "/collections/handicraft-yarns" },
-  { name: "Carpet Yarns", photo: photos.carpet, href: "/products/carpet-yarn" },
-];
-
 export default function HomePage() {
   // Three most recent published articles across both blogs; cards use the blog's cover photo (articles carry no images).
   const latest = getArticles()
@@ -62,7 +52,7 @@ export default function HomePage() {
 
       {/* Hero — looping video background with the company name on top */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-line bg-ink text-on-dark">
-        <HeroVideo clips={["/hero-third.mp4", "/hero-second-smooth.mp4"]} />
+        <HeroVideo clips={["/hero-third.mp4", "/hero-second-smooth.mp4"]} poster="/hero-poster.jpg" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/80" />
         <HeroFade className="container-page flex min-h-[calc(100svh-4.5rem)] flex-col justify-center py-16 md:py-24">
           <Stagger onMount className="flex flex-col items-start">
@@ -131,36 +121,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Yarn segments */}
-      <section id="segments" aria-labelledby="segments-title" className="border-b border-line bg-paper py-12 md:py-16">
-        <div className="container-page">
-          <h2 id="segments-title" className="font-display text-h2 font-normal text-ink">
-            Yarn segments
-          </h2>
-          <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {segments.map((seg) => (
-              <li key={seg.name}>
-                <Link href={seg.href} className="card-lift group block overflow-hidden rounded-sm border border-line bg-surface">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-sand">
-                    <Image
-                      src={seg.photo.src}
-                      alt={seg.photo.alt}
-                      fill
-                      placeholder="blur"
-                      sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
-                    />
-                  </div>
-                  <h3 className="flex items-center justify-between gap-2 p-4 font-display text-lg leading-snug text-ink group-hover:text-brand-strong">
-                    {seg.name}
-                    <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                  </h3>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Yarn segments — one row, hover to reveal details */}
+      <SegmentsShowcase />
 
       <StorySection />
       <DirectorMessageSection />

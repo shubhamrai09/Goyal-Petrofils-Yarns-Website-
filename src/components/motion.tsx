@@ -194,7 +194,7 @@ export function HeroGlow() {
 }
 
 /** Full-bleed video behind the hero. Clips are preloaded and stacked, then cross-fade one after another in a loop; the frame drifts slightly as the page scrolls. */
-export function HeroVideo({ clips, className = "" }: { clips: string[]; className?: string }) {
+export function HeroVideo({ clips, poster, className = "" }: { clips: string[]; poster?: string; className?: string }) {
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const reduce = useReducedMotion();
@@ -213,6 +213,16 @@ export function HeroVideo({ clips, className = "" }: { clips: string[]; classNam
       }
     });
   }, [index, reduce]);
+
+  // Only the first clip downloads up front; the rest start buffering a few seconds after it begins playing,
+  // so the hero doesn't compete with the rest of the page for bandwidth on first load.
+  const warmRest = () => {
+    window.setTimeout(() => {
+      refs.current.forEach((v, i) => {
+        if (v && i > 0 && v.preload !== "auto") v.preload = "auto";
+      });
+    }, 3000);
+  };
 
   const next = () => {
     if (clips.length > 1) setIndex((i) => (i + 1) % clips.length);
@@ -244,7 +254,9 @@ export function HeroVideo({ clips, className = "" }: { clips: string[]; classNam
             autoPlay={i === 0}
             muted
             playsInline
-            preload="auto"
+            preload={i === 0 ? "auto" : "none"}
+            poster={i === 0 ? poster : undefined}
+            onPlaying={i === 0 ? warmRest : undefined}
             disablePictureInPicture
             onEnded={i === index ? next : undefined}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out ${

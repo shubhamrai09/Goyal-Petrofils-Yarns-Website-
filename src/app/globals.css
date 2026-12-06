@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Desktop with a real hover pointer (mouse/trackpad): used for hover-to-reveal UI such as the segment row. */
+@custom-variant desk (@media (hover: hover) and (min-width: 64rem));
+
 /* Design tokens — see docs/design-system.md (generated with UI/UX Pro Max, brand accent from the GeeTex logo) */
 @theme {
   --color-paper: #fafaf9;
