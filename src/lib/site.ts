@@ -175,13 +175,13 @@ export const nav = [
     children: [
       {
         label: "Amazon",
-        href: "https://www.amazon.in/dp/B0HTDVJ8Q2",
+        href: "https://www.amazon.in/s?i=merchant-item&me=A1Z26IH0431L4M&rh=p_n_availability%3A1318485031",
         description: "Buy GeeTex yarn on Amazon",
         newTab: true,
       },
       {
         label: "Meesho",
-        href: "https://www.meesho.com/1-ball-100g-yellow-acrylic-yarn-soft-wool-like-double-knit-yarn-for-knitting-crochet-sweater-scarf-diy-crafts/p/jjcbv6?ms=2&source=Meri+Shop",
+        href: "https://www.meesho.com/GOYALPETROFILSYARNSPRIVATELIMITED?ms=2",
         description: "Buy GeeTex yarn on Meesho",
         newTab: true,
       },
