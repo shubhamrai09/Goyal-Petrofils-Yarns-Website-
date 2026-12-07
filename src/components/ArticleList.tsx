@@ -13,6 +13,15 @@ export function ArticleList({ articles }: { articles: ArticleSummary[] }) {
     ? articles.filter((a) => a.title.toLowerCase().includes(query) || a.summary.toLowerCase().includes(query))
     : articles;
 
+  if (!articles.length) {
+    return (
+      <div className="border border-dashed border-line-strong/50 p-10 text-center">
+        <p className="font-display text-2xl text-ink">Articles coming soon.</p>
+        <p className="mt-2 text-ink-2">We are writing the first guides for this section. Check back shortly.</p>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="flex flex-col gap-3 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">

@@ -162,6 +162,8 @@ export const nav = [
     children: [
       { label: "Fabric & garment", href: "/blogs/geetex-blog", description: "Guides for knitwear and hosiery manufacturers" },
       { label: "Decorative & handicraft", href: "/blogs/decorative-and-handicraft-yarn", description: "Guides for decorative and craft yarn buyers" },
+      { label: "Weaving articles", href: "/blogs/weaving-articles", description: "Guides for weavers on yarn, warp, weft and looms" },
+      { label: "Crochet articles", href: "/blogs/crochet-articles", description: "Guides for crochet makers on yarn and projects" },
     ],
   },
   { label: "Careers", href: "/pages/careers" },

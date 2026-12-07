@@ -16,6 +16,8 @@ const companyLinks = [
 const insightLinks = [
   { label: "Fabric & garment insights", href: "/blogs/geetex-blog" },
   { label: "Decorative & handicraft insights", href: "/blogs/decorative-and-handicraft-yarn" },
+  { label: "Weaving articles", href: "/blogs/weaving-articles" },
+  { label: "Crochet articles", href: "/blogs/crochet-articles" },
 ];
 
 export function SiteFooter() {

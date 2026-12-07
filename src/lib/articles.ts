@@ -14,7 +14,7 @@ export type Article = {
   sourceUrl: string;
 };
 
-export type BlogId = "geetex-blog" | "decorative-and-handicraft-yarn";
+export type BlogId = "geetex-blog" | "decorative-and-handicraft-yarn" | "weaving-articles" | "crochet-articles";
 
 export const blogs: Record<BlogId, { title: string; navLabel: string; description: string; photo: Photo }> = {
   "geetex-blog": {
@@ -30,6 +30,20 @@ export const blogs: Record<BlogId, { title: string; navLabel: string; descriptio
     description:
       "Guides for buyers and makers of decorative, handicraft and Mercy yarn products.",
     photo: photos.crochetSquares,
+  },
+  "weaving-articles": {
+    title: "Weaving Articles",
+    navLabel: "Weaving articles",
+    description:
+      "Guides for weavers on choosing yarn, warp and weft, loom setup and getting consistent woven fabric.",
+    photo: photos.woven,
+  },
+  "crochet-articles": {
+    title: "Crochet Articles",
+    navLabel: "Crochet articles",
+    description:
+      "Guides for crochet makers and sellers on yarn choice, patterns, projects and finishing.",
+    photo: photos.crochet,
   },
 };
 
