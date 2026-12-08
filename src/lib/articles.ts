@@ -12,6 +12,18 @@ export type Article = {
   summary: string;
   html: string;
   sourceUrl: string;
+  /** Optional featured image stored under /public (e.g. /blog/weaving-articles/<handle>.webp). */
+  image?: ArticleImage;
+  /** Google Drive file id of the source visual, used to avoid processing the same image twice. */
+  sourceImageId?: string;
+};
+
+export type ArticleImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
 };
 
 export type BlogId = "geetex-blog" | "decorative-and-handicraft-yarn" | "weaving-articles" | "crochet-articles";

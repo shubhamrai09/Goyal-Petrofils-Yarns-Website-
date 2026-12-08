@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/blogs/[blog]/[han
     title: a.title,
     description: trimDescription(a.summary),
     path: `/blogs/${blog}/${handle}`,
-    image: blogs[blog].photo.src,
+    image: a.image ? { src: a.image.src, width: a.image.width, height: a.image.height } : blogs[blog].photo.src,
     type: "article",
     publishedTime: a.published,
   });
@@ -61,6 +62,7 @@ export default async function ArticlePage({ params }: PageProps<"/blogs/[blog]/[
           mainEntityOfPage: url,
           url,
           inLanguage: "en-IN",
+          ...(a.image ? { image: `${SITE_URL}${a.image.src}` } : {}),
         }}
       />
 
@@ -84,6 +86,21 @@ export default async function ArticlePage({ params }: PageProps<"/blogs/[blog]/[
                 <span>{readingMinutes(a.html)} min read</span>
               </p>
             </div>
+            {a.image ? (
+              <figure className="mt-10 max-w-4xl md:mt-12">
+                <Image
+                  src={a.image.src}
+                  alt={a.image.alt}
+                  width={a.image.width}
+                  height={a.image.height}
+                  sizes="(min-width: 1024px) 56rem, 100vw"
+                  quality={80}
+                  priority
+                  className="h-auto w-full border border-line"
+                />
+                {a.image.caption ? <figcaption className="mt-3 text-sm text-muted">{a.image.caption}</figcaption> : null}
+              </figure>
+            ) : null}
           </div>
         </header>
 
