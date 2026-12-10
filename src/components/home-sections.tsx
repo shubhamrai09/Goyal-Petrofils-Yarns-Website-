@@ -12,6 +12,7 @@ import {
   Quote,
   Target,
   type LucideIcon,
+  MapPin,
 } from "lucide-react";
 import { ButtonLink, SectionHeading } from "@/components/ui";
 import { Timeline, icons } from "@/components/blocks";
@@ -622,6 +623,41 @@ export function BusinessInquirySection() {
         </div>
         <div className="rounded-sm border border-line bg-surface p-6 shadow-[0_24px_48px_-32px_rgba(0,0,0,0.3)] md:p-8 lg:col-span-7">
           <EnquiryForm productOptions={productOptions} email={contact.email} whatsappNumber={contact.whatsappNumber} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Location ───────────────────────────────────────────────────────────────── */
+
+export function LocationSection() {
+  return (
+    <section aria-labelledby="location-title" className="section-y border-t border-line">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionHeading eyebrow="Location" title={<span id="location-title">Visit our factory</span>} />
+          <address className="mt-8 flex gap-4 not-italic">
+            <MapPin aria-hidden="true" className="mt-1 size-6 shrink-0 text-brand" strokeWidth={1.5} />
+            <div>
+              <p className="font-display text-2xl text-ink">Goyal Petrofils Yarns Pvt. Ltd.</p>
+              <p className="mt-2 text-lg leading-relaxed text-ink-2">
+                Next to Sangam Resort, Opp. Petrol Pump, 4.5km from Jodhewal Chowk, Rahon Road, Village Meharban, Ludhiana
+              </p>
+            </div>
+          </address>
+          <ButtonLink href={contact.mapsUrl} variant="secondary" icon="external" className="mt-8">
+            Get directions
+          </ButtonLink>
+        </div>
+        <div className="overflow-hidden rounded-sm border border-line bg-sand shadow-[0_24px_48px_-32px_rgba(0,0,0,0.3)] lg:col-span-7">
+          <iframe
+            src={contact.mapsEmbedUrl}
+            title="Google Map showing Goyal Petrofils Yarns Pvt. Ltd., Rahon Road, Village Meharban, Ludhiana"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block aspect-[4/3] w-full border-0 md:aspect-[16/10]"
+          />
         </div>
       </div>
     </section>
