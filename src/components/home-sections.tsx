@@ -54,7 +54,7 @@ export function StorySection() {
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <ParallaxFrame className="relative aspect-[4/5] overflow-hidden rounded-sm bg-line">
-              <Image src={photos.spinning.src} alt={photos.spinning.alt} fill placeholder="blur" sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              <Image src={photos.ourStory.src} alt={photos.ourStory.alt} fill placeholder="blur" sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </ParallaxFrame>
           </div>
           <div className="lg:col-span-7 lg:pl-6">

@@ -34,7 +34,7 @@ export const blogs: Record<BlogId, { title: string; navLabel: string; descriptio
     navLabel: "Fabric & garment",
     description:
       "Practical guides for knitwear and hosiery manufacturers on yarn quality, consistency, procurement and production.",
-    photo: photos.loom,
+    photo: photos.knitwearStack,
   },
   "decorative-and-handicraft-yarn": {
     title: "Decorative & Handicraft Yarn Insights",
@@ -48,14 +48,14 @@ export const blogs: Record<BlogId, { title: string; navLabel: string; descriptio
     navLabel: "Weaving articles",
     description:
       "Guides for weavers on choosing yarn, warp and weft, loom setup and getting consistent woven fabric.",
-    photo: photos.woven,
+    photo: photos.handloomWeaving,
   },
   "crochet-articles": {
     title: "Crochet Articles",
     navLabel: "Crochet articles",
     description:
       "Guides for crochet makers and sellers on yarn choice, patterns, projects and finishing.",
-    photo: photos.crochet,
+    photo: photos.oliveraCrochet,
   },
 };
 

@@ -11,7 +11,7 @@ export const metadata = pageMeta({
   description:
     "Goyal Petrofils Yarns Pvt. Ltd. (GeeTex) at a glance — founded 1977, 500+ employees, shipping to 16+ states and 7+ countries from two manufacturing units in Ludhiana, with rainwater harvesting and a 700 kW solar installation.",
   path: "/pages/company-at-a-glance",
-  image: photos.factoryTeal.src,
+  image: photos.coneStock.src,
 });
 
 export default function GlancePage() {
@@ -24,7 +24,7 @@ export default function GlancePage() {
         ]}
         eyebrow="GeeTex Knitting Yarns"
         title="The company at a glance"
-        photo={photos.factoryTeal}
+        photo={photos.coneStock}
         intro={
           <p>
             We go by the brand name GEETEX Knitting Yarns. Goyal Petrofils Yarns Pvt. Ltd. is known for quality products, ethical

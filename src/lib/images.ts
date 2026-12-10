@@ -4,7 +4,12 @@ import heroSpools from "@/assets/images/hero-spools-machine.jpg";
 import spinningBobbins from "@/assets/images/spinning-bobbins.jpg";
 import pastelCones from "@/assets/images/pastel-cones.jpg";
 import hosieryYarn from "@/assets/images/hosiery-yarn.jpg";
-import carpetYarn from "@/assets/images/carpet-yarn.jpg";
+import carpetYarn from "@/assets/images/carpet-shag-rugs.jpg";
+import ourStorySpinning from "@/assets/images/our-story-spinning-frame.jpg";
+import oliveraCrochet from "@/assets/images/olivera-crochet-yarn.png";
+import coneStock from "@/assets/images/cone-stock-warehouse.png";
+import knitwearStack from "@/assets/images/knitwear-stack.jpg";
+import handloomWeaving from "@/assets/images/handloom-weaving.jpg";
 import dyedThreadRack from "@/assets/images/dyed-thread-rack.jpg";
 import windingFactory from "@/assets/images/winding-factory.jpg";
 import yarnSkeins from "@/assets/images/yarn-skeins-colour.jpg";
@@ -40,7 +45,12 @@ export const photos = {
   spinning: { src: spinningBobbins, alt: "A row of white bobbins on a spinning frame" },
   pastelCones: { src: pastelCones, alt: "Close-up of pastel-coloured yarn cones packed side by side" },
   hosiery: { src: hosieryYarn, alt: "Rows of hosiery yarn skeins in many colours laid out on a rustic wooden table" },
-  carpet: { src: carpetYarn, alt: "Square rainbow-striped crochet rug with tassels on a wooden floor between two sofas" },
+  carpet: { src: carpetYarn, alt: "Thick shag carpets in cream, blush pink and grey laid on a wooden floor" },
+  ourStory: { src: ourStorySpinning, alt: "Long line of white yarn packages on a ring-spinning frame in a bright mill" },
+  oliveraCrochet: { src: oliveraCrochet, alt: "GeeTex Olivera double knit yarn balls in many colours with a crochet hook, scissors and a crocheted swatch" },
+  coneStock: { src: coneStock, alt: "Stacks of orange, blue, beige and grey yarn cones on pallets in a yarn mill" },
+  knitwearStack: { src: knitwearStack, alt: "A stack of folded knitted sweaters in soft colours resting on a rock outdoors" },
+  handloomWeaving: { src: handloomWeaving, alt: "Hands working colourful warp threads on a wooden handloom in warm sunlight" },
   dyedRack: { src: dyedThreadRack, alt: "Racks of dyed yarn cones in graded colours" },
   winding: { src: windingFactory, alt: "Yarn packages stacked above a winding line on a factory floor" },
   skeins: { src: yarnSkeins, alt: "Coiled skeins of yarn in many colours, seen from above" },
