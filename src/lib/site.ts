@@ -53,7 +53,7 @@ export const contact = {
   // From the company's Google Maps listing shown on the reference contact page.
   mapsListing: "Rahon Rd, Meharban, Punjab 141007, India",
   mapsUrl:
-    "https://www.google.com/maps/place/Goyal+Petrofils+Yarns+Pvt.+Ltd.+(GEETEX)/@30.9551775,75.9096986,16z/data=!4m6!3m5!1s0x391a9bbcda34ef43:0xfd0bef8a337c3397!8m2!3d30.9551775!4d75.9096986!16s%2Fg%2F11nx14cbrt",
+    "https://www.google.com/maps/place/Goyal+Petrofils+Yarns+Pvt.+Ltd.+(GEETEX)/@30.9546426,75.9062603,16.98z/data=!4m15!1m8!3m7!1s0x391a9b12b01591c5:0x2ab1c275eec5af8a!2sBoothgarh,+Punjab+141007!3b1!8m2!3d30.9661366!4d75.9230976!16s%2Fg%2F11_r1sbw2!3m5!1s0x391a9bbcda34ef43:0xfd0bef8a337c3397!8m2!3d30.9551775!4d75.9096986!16s%2Fg%2F11nx14cbrt?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
   // Embeddable map centred on the factory pin (no API key needed).
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Goyal+Petrofils+Yarns+Pvt.+Ltd.+(GEETEX)%4030.9551775,75.9096986&z=15&output=embed",
