@@ -236,7 +236,7 @@ export function BooksSection() {
       <div className="container-page">
         <SectionHeading
           eyebrow="Leadership, insights & industry expertise"
-          title={<span id="books-title">THE GEETEX KNOWLEDGE LIBRARY</span>}
+          title={<span id="books-title">THE KNOWLEDGE LIBRARY</span>}
           intro="Sharing Knowledge. Inspiring Innovation. Empowering the Textile Industry."
         />
         {books.length > 0 ? (
