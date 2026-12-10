@@ -234,9 +234,9 @@ export function BooksSection() {
     <section aria-labelledby="books-title" className="section-y">
       <div className="container-page">
         <SectionHeading
-          eyebrow="The library"
-          title={<span id="books-title">OUR BOOK</span>}
-          intro="Reading from the people who make the yarn."
+          eyebrow="Leadership, insights & industry expertise"
+          title={<span id="books-title">THE GEETEX KNOWLEDGE LIBRARY</span>}
+          intro="Sharing Knowledge. Inspiring Innovation. Empowering the Textile Industry."
         />
         {books.length > 0 ? (
           <Stagger as="ul" className="mt-14 grid gap-y-14">

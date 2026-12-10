@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MapPin } from "lucide-react";
 import { ButtonLink, JsonLd, StatStrip } from "@/components/ui";
 import { CtaBand } from "@/components/blocks";
 import { SegmentsShowcase } from "@/components/SegmentsShowcase";
@@ -17,7 +18,7 @@ import {
 } from "@/components/home-sections";
 import { photos } from "@/lib/images";
 import { products } from "@/lib/products";
-import { SITE_URL, company, stats, whatsappLink } from "@/lib/site";
+import { SITE_URL, company, contact, stats, whatsappLink } from "@/lib/site";
 import { blogs, getArticles } from "@/lib/articles";
 import { toSummary } from "@/lib/article-summary";
 import { pageMeta } from "@/lib/seo";
@@ -54,8 +55,8 @@ export default function HomePage() {
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden border-b border-line bg-ink text-on-dark">
         <HeroVideo clips={["/hero-third.mp4", "/hero-second-smooth.mp4"]} poster="/hero-poster.jpg" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/80" />
-        <HeroFade className="container-page flex min-h-[calc(100svh-4.5rem)] flex-col justify-center py-16 md:py-24">
-          <Stagger onMount className="flex flex-col items-start">
+        <HeroFade className="container-page grid min-h-[calc(100svh-4.5rem)] items-center gap-10 py-16 md:py-24 lg:grid-cols-12">
+          <Stagger onMount className="flex flex-col items-start lg:col-span-7">
             <StaggerItem as="p" className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-on-dark/80">
               <span>{company.legalName}</span>
               <span aria-hidden="true" className="h-px w-6 bg-on-dark/50" />
@@ -101,6 +102,33 @@ export default function HomePage() {
               </ButtonLink>
             </StaggerItem>
           </Stagger>
+          {/* Factory location — map card on the right of the hero */}
+          <div className="w-full max-w-md justify-self-end overflow-hidden rounded-xs border border-on-dark/25 bg-black/45 backdrop-blur-sm lg:col-span-5">
+            <iframe
+              src={contact.mapsEmbedUrl}
+              title="Map showing Goyal Petrofils Yarns Pvt. Ltd., Rahon Road, Village Meharban, Ludhiana"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block aspect-[4/3] w-full border-0"
+            />
+            <div className="flex gap-3 p-5">
+              <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-on-dark" strokeWidth={1.5} />
+              <div>
+                <p className="font-display text-lg font-semibold text-on-dark">{company.legalName}</p>
+                <p className="mt-1 text-sm leading-relaxed text-on-dark/85">
+                  Next to Sangam Resort, Opp. Petrol Pump, 4.5km from Jodhewal Chowk, Rahon Road, Village Meharban, Ludhiana
+                </p>
+                <a
+                  href={contact.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-on-dark underline underline-offset-4 hover:text-on-dark/80"
+                >
+                  Get directions on Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
         </HeroFade>
         <div className="container-page pb-4">
           <StatStrip items={stats} dark />

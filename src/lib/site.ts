@@ -40,7 +40,10 @@ export const contact = {
   units: [
     {
       name: "Unit I",
-      lines: ["Rahon Road, Village Meharban", "Ludhiana, Punjab, India"],
+      lines: [
+        "Next to Sangam Resort, Opp. Petrol Pump, 4.5km from Jodhewal Chowk",
+        "Rahon Road, Village Meharban, Ludhiana",
+      ],
     },
     {
       name: "Unit II",
@@ -50,7 +53,10 @@ export const contact = {
   // From the company's Google Maps listing shown on the reference contact page.
   mapsListing: "Rahon Rd, Meharban, Punjab 141007, India",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Goyal+Petrofils+Yarns+Pvt.+Ltd.+(GEETEX)+Rahon+Rd+Meharban+Punjab+141007",
+    "https://www.google.com/maps/place/Goyal+Petrofils+Yarns+Pvt.+Ltd.+(GEETEX)/@30.9551775,75.9096986,16z/data=!4m6!3m5!1s0x391a9bbcda34ef43:0xfd0bef8a337c3397!8m2!3d30.9551775!4d75.9096986!16s%2Fg%2F11nx14cbrt",
+  // Embeddable map centred on the factory pin (no API key needed).
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Goyal+Petrofils+Yarns+Pvt.+Ltd.+(GEETEX)%4030.9551775,75.9096986&z=15&output=embed",
 } as const;
 
 export function whatsappLink(message?: string) {
