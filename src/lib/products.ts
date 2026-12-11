@@ -171,7 +171,7 @@ export const products: Product[] = [
     description: "Engineered for durability and performance in high-traffic, heavy-use applications.",
     use: "High-traffic, heavy-use applications",
     count: { from: 4, to: 16, system: "Nm" },
-    photo: photos.woven,
+    photo: photos.carpet,
     keywords: ["carpet yarn", "carpet yarn manufacturer India"],
   },
 ];

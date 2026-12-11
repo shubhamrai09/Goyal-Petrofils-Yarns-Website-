@@ -10,7 +10,7 @@ export const metadata = pageMeta({
   description:
     "Join the team at Goyal Petrofils Yarns Pvt. Ltd. (GeeTex Knitting Yarns) — 500+ employees strong, manufacturing yarn in Ludhiana, Punjab.",
   path: "/pages/careers",
-  image: photos.millAisle.src,
+  image: photos.careersYarnLine.src,
 });
 
 export default function CareersPage() {
@@ -21,7 +21,7 @@ export default function CareersPage() {
         crumbs={[{ name: "Careers", href: "/pages/careers" }]}
         eyebrow="Join us"
         title="Careers at GeeTex"
-        photo={photos.millAisle}
+        photo={photos.careersYarnLine}
         intro={
           <p>
             Goyal Petrofils Yarns Pvt. Ltd. is always looking to grow our team of 500+ employees across our Ludhiana

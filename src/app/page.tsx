@@ -6,7 +6,6 @@ import {
   BlogsSection,
   BooksSection,
   BusinessInquirySection,
-  LocationSection,
   CertificationsSection,
   InstagramSection,
   DirectorMessageSection,
@@ -136,7 +135,6 @@ export default function HomePage() {
       <CertificationsSection />
       <MadeForPeopleSection />
       <BusinessInquirySection />
-      <LocationSection />
 
       {/* Closing contact band (unchanged) */}
       <CtaBand />

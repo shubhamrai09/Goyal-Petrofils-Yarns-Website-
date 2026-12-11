@@ -40,7 +40,7 @@ const segments: Segment[] = [
     name: "Hand Knitting Yarns",
     usedFor: "Hand knitting",
     href: "/products/hand-knitting-yarn",
-    photo: photos.handKnitting,
+    photo: photos.oliveraStillLife,
     accent: "#ffc94d",
     blurb: "Thirteen named qualities, from G.Smart and Dazzling to Signature, designed for comfort and stitch definition.",
     slugs: ["hand-knitting-yarn"],

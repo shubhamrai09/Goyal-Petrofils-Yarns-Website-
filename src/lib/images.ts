@@ -33,6 +33,8 @@ import yarnConesShelf from "@/assets/images/yarn-cones-shelf.jpg";
 import yarnBallsNeedles from "@/assets/images/yarn-balls-needles.jpg";
 import pastelYarnTable from "@/assets/images/pastel-yarn-table.jpg";
 import rangolicDiya from "@/assets/images/rangoli-diya.jpg";
+import careersYarnLine from "@/assets/images/careers-geetex-yarn-line.jpg";
+import oliveraStillLife from "@/assets/images/olivera-yarn-still-life.jpg";
 
 export type Photo = { src: StaticImageData; alt: string };
 
@@ -74,4 +76,6 @@ export const photos = {
   yarnBallsNeedles: { src: yarnBallsNeedles, alt: "Colourful yarn balls with bamboo circular knitting needles" },
   pastelYarnTable: { src: pastelYarnTable, alt: "Pastel yarn skeins and a work-in-progress knitting project on a wooden table with flowers" },
   rangolicDiya: { src: rangolicDiya, alt: "Vibrant rangoli flower decoration with diya lamps for festive occasions" },
+  careersYarnLine: { src: careersYarnLine, alt: "GeeTex team members in branded uniforms tending white yarn packages on a winding line" },
+  oliveraStillLife: { src: oliveraStillLife, alt: "GeeTex Olivera double knit yarn balls in many colours with a crochet hook, scissors, tape measure and a crocheted piece" },
 } satisfies Record<string, Photo>;

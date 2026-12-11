@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat, Newsreader, Work_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { LocationSection } from "@/components/home-sections";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RevealObserver } from "@/components/Reveal";
 import { MotionProvider } from "@/components/motion";
@@ -112,6 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
+        <LocationSection />
         <SiteFooter />
         <WhatsAppButton />
         </MotionProvider>
