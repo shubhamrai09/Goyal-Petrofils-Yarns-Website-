@@ -523,7 +523,7 @@ const peopleSegments = [
   {
     name: "Hand Knitting Yarns",
     href: "/products/hand-knitting-yarn",
-    photo: photos.yarnBallsNeedles,
+    photo: photos.oliveraStillLife,
     usedFor: "Hand knitting",
     text: "Hand knitters judge yarn with their fingers first. Ours is designed for comfort, ease of use and clear stitch definition, and is offered in thirteen named qualities, from G.Smart and Dazzling to Signature and Juice.",
     fact: `Hand knitting yarn, ${range("hand-knitting-yarn")}, 13 qualities`,

@@ -104,7 +104,7 @@ export const products: Product[] = [
       label: "Qualities",
       items: ["G.Smart", "Dazzling", "Cherry", "Charmis", "Crazy Blue", "Khali", "Arman", "Signature", "Blanke", "Makhmali", "Nikon", "Parker", "Juice"],
     },
-    photo: photos.handKnitting,
+    photo: photos.oliveraStillLife,
     keywords: ["hand knitting yarn", "knitting wool yarn"],
   },
   {
