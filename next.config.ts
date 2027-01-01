@@ -3,14 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Static marketing site: every page is prerendered at build time.
   // Cache Components is not needed and would block `dynamicParams = false` (real 404s for unknown slugs).
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind CSS is processed through PostCSS (postcss.config.mjs), which works with both webpack and Turbopack.
   images: {
     qualities: [70, 80],
     formats: ["image/avif", "image/webp"],
